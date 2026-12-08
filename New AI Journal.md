@@ -4,13 +4,6 @@
 **Session date:** 25 November 2026  and 07 December 2026
 **AI role:** Mainly a visualization and code-reading assistant
 
-## Summary
-
-I used AI mostly to make the results of the divide-and-conquer computation easier to see. We discussed what the coloured marks in the diagrams represented, removed two visual layers that made the display harder to read, and kept the box inputs, outputs, pruning information, and final path visible.
-It was also used to generate some pruning rules and to complete some code given an already planned structure.
-
-The work in this session changed presentation code in `sketch.js`. It did not change the recursive computation or pruning rules in `divideandconquer.js`, and it did not establish that the algorithm is correct.
-
 
 
 
