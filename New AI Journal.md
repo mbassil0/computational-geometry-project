@@ -17,7 +17,7 @@
 ## How I checked and corrected the work
 
 Results from the divide and conquer and Alt Godau algorithms were compared. 
-The results from the divide and conquer algorithm were also compared to some simple written down examples.
+The results from the divide and conquer algorithm were also compared to some simple written down on paper examples.
 
 ## My decisions and contribution
 
