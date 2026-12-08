@@ -1009,3 +1009,4 @@ function reconstructDCDiagramPath(P, Q, result) {
 
 
 Still more prompts for the Alt Godau in a different chat gpt session.
+And still more prompts about the main divide and conquer algorithm will be added soon
