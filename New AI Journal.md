@@ -32,7 +32,8 @@ The results from the divide and conquer algorithm were also compared to some sim
 
 ## My decisions and contribution
 
-I set the constraints and the structure of the code.
+I set the constraints and the structure of the code by for example:  
+    Setting the runAlgorithm function signature, where the recursion and pruning should happen, what should be passed as parameter to the recursion.
 Compared the results with the papers, implemented some parts manually.
 
 
