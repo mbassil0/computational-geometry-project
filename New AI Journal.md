@@ -2,7 +2,7 @@
 
 **Project:** Computational geometry — Fréchet distance and divide-and-conquer  
 **Session date:**  07 December 2026
-**AI role:** Mainly a visualization and code-reading assistant
+
 
 
 
