@@ -1,7 +1,7 @@
 # AI Use Journal
 
 **Project:** Computational geometry — Fréchet distance and divide-and-conquer  
-**Session date:** 25 November 2026  and 07 December 2026
+**Session date:**  07 December 2026
 **AI role:** Mainly a visualization and code-reading assistant
 
 
