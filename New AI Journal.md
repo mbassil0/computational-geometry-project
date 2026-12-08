@@ -14,10 +14,6 @@ The work in this session changed presentation code in `sketch.js`. It did not ch
 
 
 
-## Interaction record
-
-Prompt wording below is condensed for readability; the decisions and responses reflect the conversation.
-
 
 
 ## Tools and model
