@@ -713,7 +713,7 @@ function drawPruningDiagram(cells, previousDiagramBottom) {
 
 ## Walking-leash path playback
 
-**Prompt:** Prompt: Add a 0-to-1 slider that moves points along both curves and draws a leash.
+**Prompt:** Prompt: Add a 0-to-1 slider that moves points along both curves and draws the leash.
 
 **Answer:** Answer: This is the current path sampling and walking-leash drawing code from `sketch.js`.
 
