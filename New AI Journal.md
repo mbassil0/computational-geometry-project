@@ -1001,5 +1001,129 @@ function reconstructDCDiagramPath(P, Q, result) {
 ```
 
 
-Still more prompts for the Alt Godau in a different chat gpt session.
-And still more prompts about the main divide and conquer algorithm will be added soon
+**Prompt:**  what are the  reachable intervals you talk about in this image ? (Algorithm 1 from Alt Godau)
+Answer:
+In this algorithm, reachable intervals are the portions of the free-space intervals that can actually be reached from the starting point \((0,0)\) by a monotone path.
+
+The distinction is:
+- \(L^F_{ij}\), \(B^F_{ij}\): geometrically feasible intervals. They tell you where the two points are within distance \(\delta\).
+- \(L^R_{ij}\), \(B^R_{ij}\): reachable intervals. They tell you which of those feasible points can be reached from \((0,0)\), while moving forward along both curves.
+
+- 2. What does the algorithm do?
+Look at the initialization lines in your screenshot:
+for i := 1 to p determine B^R_i,1;
+for j := 1 to q determine L^R_1,j;
+
+
+These calculate reachable intervals along the bottom and left outer boundaries, starting from \((0,0)\).
+
+Then the nested loops:
+for i := 1 to p
+    for j := 1 to q
+        construct L^R_i+1,j and B^R_i,j+1
+
+
+Calculate the reachable intervals on the right and top boundaries of each cell.
+
+In other words, reachability propagates from the bottom-left towards the top-right.
+3. How does this translate to your code?
+You should eventually have something like:
+reachable[j][i] = {
+    Lr: null,
+    Br: null,
+    Rr: null,
+    Tr: null
+};
+
+
+And your free intervals separately:
+freeIntervals[j][i] = {
+    Lf: ...,
+    Bf: ...,
+    Rf: ...,
+    Tf: ...
+};
+
+
+**Prompt:**  for i:=1 to p do determine B; 
+Answer:  This line:
+\[
+\text{for } i:=1 \text{ to } p \text{ determine } B^R_{i,1}
+\]
+
+means that you initialize the reachable intervals along the bottom boundary of the entire free-space diagram, starting from \((0,0)\).
+
+Remember:
+- \(B^F_{i,1}\) is the free interval on the bottom of cell \(C_{i,1}\).
+- \(B^R_{i,1}\) is the part of that interval reachable from \((0,0)\).
+1. How do you calculate it?
+The first thing to check is whether the starting point is free:
+\[
+\|P(0)-Q(0)\|\leq\delta
+\]
+
+If it isn't, no traversal is possible.
+
+If it is, you can propagate along the bottom boundary.
+
+The bottom boundary corresponds to \(Q\) staying at its first vertex \(Q(0)\), while P moves forward.
+
+For each cell, the rule is:
+\[
+B^R_{i,1}=
+\begin{cases}
+B^F_{i,1} & \text{if the previous bottom boundary is reachable}\\
+\varnothing & \text{otherwise}
+\end{cases}
+\]
+
+More precisely, once the previous bottom interval is reachable, every point in the current bottom free interval can be reached by continuing forward along the bottom boundary.
+2. Implement it
+You can write:
+function initializeReachableBottom(curveP, curveQ, freeIntervals) {
+
+    const p = curveP.length - 1;
+    const reachableBottom = [];
+
+    // Starting point must be free.
+    const dx = curveP[0].x - curveQ[0].x;
+    const dy = curveP[0].y - curveQ[0].y;
+
+    if (dx * dx + dy * dy > delta * delta) {
+        return reachableBottom;
+    }
+
+    let canContinue = true;
+
+    for (let i = 0; i < p; i++) {
+
+        const Bf = freeIntervals[0][i].B;
+
+        if (!canContinue || Bf === null) {
+            reachableBottom[i] = null;
+            canContinue = false;
+        } else {
+            reachableBottom[i] = Bf;
+        }
+    }
+
+    return reachableBottom;
+}
+
+
+3. Call it
+In setup():
+cells = buildFreeSpaceDiagram(P, Q);
+
+const freeIntervals = computeLfAndBf(cells);
+
+const reachableBottom = initializeReachableBottom(
+    P,
+    Q,
+    freeIntervals
+);
+
+console.log("Reachable bottom:", reachableBottom);
+
+
+Plus more prompts about Alt Godau and other detached parts from the algorithm from various web interface instances
